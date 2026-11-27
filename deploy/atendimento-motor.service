@@ -1,0 +1,22 @@
+[Unit]
+Description=Bot de atendimento - motor Python
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=atendimento
+Group=atendimento
+WorkingDirectory=/opt/atendimento/motor
+EnvironmentFile=/etc/atendimento/bot.env
+ExecStart=/usr/bin/python3 bot.py
+Restart=always
+RestartSec=3
+MemoryMax=512M
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/atendimento
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

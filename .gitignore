@@ -1,0 +1,7 @@
+node_modules/
+auth/
+dados/
+*.sqlite
+*.sqlite-*
+bot.env
+__pycache__/

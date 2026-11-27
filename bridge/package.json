@@ -1,0 +1,13 @@
+{
+  "name": "atendimento-whatsapp-bridge",
+  "private": true,
+  "type": "module",
+  "description": "Ponte Baileys entre o WhatsApp e o motor do bot (motor/bot.py).",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node index.mjs", "parear": "node index.mjs --parear" },
+  "dependencies": {
+    "baileys": "7.0.0-rc14",
+    "pino": "10.4.0",
+    "qrcode-terminal": "0.12.0"
+  }
+}

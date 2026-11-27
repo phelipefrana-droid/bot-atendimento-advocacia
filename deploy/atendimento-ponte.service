@@ -1,0 +1,22 @@
+[Unit]
+Description=Bot de atendimento - ponte WhatsApp (Baileys)
+After=network-online.target atendimento-motor.service
+Wants=network-online.target atendimento-motor.service
+
+[Service]
+User=atendimento
+Group=atendimento
+WorkingDirectory=/opt/atendimento/bridge
+EnvironmentFile=/etc/atendimento/bot.env
+ExecStart=/usr/bin/node index.mjs
+Restart=always
+RestartSec=5
+MemoryMax=768M
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/atendimento
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
